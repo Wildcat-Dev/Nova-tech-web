@@ -3,3 +3,4 @@ CD/
 *.zip
 *.wasm
 *.rsdk
+.git/
