@@ -131,12 +131,12 @@ export default {
       const mode = url.searchParams.get("model") || "gemini-3.5-flash";
 
       if (mode === "config") {
-        return jsonResponse({ gOAuthKey: env.GOOGLE_OAUTH_CLIENT_ID || "" }, 200, corsHeaders);
+        return jsonResponse({ gOAuthKey: env.G_OAUTH_KEY || "" }, 200, corsHeaders);
       }
 
       try {
-        if (!env.GEMINI_API_KEY) {
-          return jsonResponse({ error: { message: "GEMINI_API_KEY secret is missing on Worker." } }, 500, corsHeaders);
+        if (!env.REAL_GEMINI_KEY) {
+          return jsonResponse({ error: { message: "REAL_GEMINI_KEY secret is missing on Worker." } }, 500, corsHeaders);
         }
 
         const payload = await request.json();
@@ -145,7 +145,7 @@ export default {
           "gemini-3.5-flash": "gemini-2.5-flash"
         };
         const upstreamModel = modelMap[mode] || mode;
-        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(upstreamModel)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(upstreamModel)}:generateContent?key=${encodeURIComponent(env.REAL_GEMINI_KEY)}`;
 
         const upstreamRes = await fetch(geminiUrl, {
           method: "POST",
